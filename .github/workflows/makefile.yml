@@ -68,6 +68,11 @@ jobs:
         cd android-kernel
 
 
+    - name: 兼容 OpenSSL ENGINE API
+      run: |
+        source_file="$GITHUB_WORKSPACE/kernel_workspace/android-kernel/scripts/extract-cert.c"
+        grep -q '#include <openssl/engine.h>' "$source_file"
+        sed -i '/#include <openssl\/engine.h>/i#define OPENSSL_ENGINE_STUBS' "$source_file"
     - name: 设置ccache缓存
       uses: hendrikmuhs/ccache-action@v1.2
       with:
