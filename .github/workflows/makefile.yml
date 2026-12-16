@@ -33,6 +33,7 @@ jobs:
     - name: 检查本机 ARM64 编译依赖
       if: inputs.runner == '本机 ARM64'
       run: |
+        export PATH=/opt/llvm-12.0.1/bin:$PATH
         test "$(uname -m)" = "aarch64"
         clang --version
         for tool in git make clang ld.lld ccache bc zip dtc llvm-ar llvm-nm llvm-objcopy llvm-objdump llvm-strip; do command -v "$tool" >/dev/null; done
@@ -77,6 +78,7 @@ jobs:
     - name: 开始编译内核（本机 ARM64）
       if: inputs.runner == '本机 ARM64'
       run: |
+        export PATH=/opt/llvm-12.0.1/bin:$PATH
         cd $GITHUB_WORKSPACE/kernel_workspace/android-kernel
         export KBUILD_BUILD_HOST=24
         export KBUILD_BUILD_USER=kuan-jsbsbxjxh66
